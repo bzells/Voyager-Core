@@ -17,6 +17,10 @@ public class VoyagerMaterials {
     public static Material Helperade_BR;
     public static Material HIGH_STRESS_LUBRICANT;
 
+    public static Material Super_Heated_Steam;
+    public static Material Super_Critical_Steam;
+    public static Material High_Pressure_Super_Critical_Steam;
+
     public static Material Lunarium;
 
     public static Material Calorite;
@@ -28,4 +32,13 @@ public class VoyagerMaterials {
     public static Material Pink_Steel;
     public static Material Energetic_Alloy;
     public static Material Energetic_Pearlic_Alloy;
+
+    public static Material Liquid_Heating_Salt;
+    public static Material Liquid_Heating_Salt_Heated;
+
+    public static Material Pyrotheum_Salt;
+    public static Material Liquid_Pyrotheum_Salt_Heated;
+
+    public static Material Liquid_Max_Heating_Salt;
+    public static Material Liquid_Max_Heating_Salt_Heated;
 }

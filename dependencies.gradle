@@ -28,6 +28,8 @@ dependencies {
     modImplementation(forge.registrate)
     modImplementation("dev.toma.configuration:configuration-forge-${minecraft_version}:${configuration_version}")
 
+    modImplementation("curse.maven:kubejs-aisle-tool-1236291:7543948")
+
     //Forestry
     modRuntimeOnly(forge.patchouli) //WHY. THE. HELL. IS. THIS. NEEDED.
     modImplementation(forge.curios) // FORESTRY PLEASE

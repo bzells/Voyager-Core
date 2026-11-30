@@ -725,5 +725,54 @@ public class ElectricMultiMachines {
                     GTCEu.id("block/machines/cutter"))
             .register();
 
+    public static final MultiblockMachineDefinition SUPERHEATED_BOILER = VOYAGERCORE_REGISTRATE
+            .multiblock("superheated_boiler", SteamFusionMachine::new)
+            .rotationState(RotationState.ALL)
+            .recipeTypes(VoyagerRecipeTypes.SUPER_FLUID_HEATING)
+            .appearanceBlock(CASING_SUPER_FLUID_HEATING)
+            .recipeModifiers(GTRecipeModifiers.OC_NON_PERFECT, SteamFusionMachine::recipeModifier)
+            .pattern(def -> FactoryBlockPattern.start()
+                    .aisle("aaaaaaaaaaaaaaa", "aaaaaabcbaaaaaa", "aaaaaaaaaaaaaaa")
+                    .aisle("aaaaaadcdaaaaaa", "aaaaeeaaaeeaaaa", "aaaaaadcdaaaaaa")
+                    .aisle("aaaaccaaaccaaaa", "aaafaabcbaafaaa", "aaaaccaaaccaaaa")
+                    .aisle("aaacaaaaaaacaaa", "aafafcaaacfafaa", "aaacaaaaaaacaaa")
+                    .aisle("aacaaaaaaaaacaa", "aeafaaaaaaafaea", "aacaaaaaaaaacaa")
+                    .aisle("aacaaaaaaaaacaa", "aeacaaaaaaacaea", "aacaaaaaaaaacaa")
+                    .aisle("adaaaaaaaaaaada", "babaaaaaaaaabab", "adaaaaaaaaaaada")
+                    .aisle("acaaaaaaaaaaaca", "cacaaaaaaaaacac", "acaaaaaaaaaaaca")
+                    .aisle("adaaaaaaaaaaada", "babaaaaaaaaabab", "adaaaaaaaaaaada")
+                    .aisle("aacaaaaaaaaacaa", "aeacaaaaaaacaea", "aacaaaaaaaaacaa")
+                    .aisle("aacaaaaaaaaacaa", "aeafaaaaaaafaea", "aacaaaaaaaaacaa")
+                    .aisle("aaacaaaaaaacaaa", "aafafcaaacfafaa", "aaacaaaaaaacaaa")
+                    .aisle("aaaaccaaaccaaaa", "aaafaabcbaafaaa", "aaaaccaaaccaaaa")
+                    .aisle("aaaaaadcdaaaaaa", "aaaaeeaaaeeaaaa", "aaaaaadcdaaaaaa")
+                    .aisle("aaaaaaaaaaaaaaa", "aaaaaabgbaaaaaa", "aaaaaaaaaaaaaaa")
+
+                    .where("a", Predicates.any())
+                    .where("b", Predicates.abilities(PartAbility.IMPORT_FLUIDS)
+                            .or(Predicates.blocks(CASING_SUPER_FLUID_HEATING.get())))
+                    .where("c", Predicates.blocks(CASING_SUPER_FLUID_HEATING.get()))
+                    .where("d", Predicates.abilities(PartAbility.EXPORT_FLUIDS)
+                            .or(Predicates.blocks(CASING_SUPER_FLUID_HEATING.get())))
+                    .where("e", Predicates.blocks(CHEMICAL_RESISTANT_GLASS.get()))
+                    .where("f", Predicates.abilities(PartAbility.INPUT_ENERGY)
+                            .or(Predicates.blocks(CASING_SUPER_FLUID_HEATING.get())))
+                    .where("g", Predicates.controller(Predicates.blocks(def.get())))
+                    .build())
+            .workableCasingModel(VoyagerCore.id("block/casing/super_fluid_heating_casing"),
+                    VoyagerCore.id("block/multiblock/steam_fusion"))
+            .register();
+
     public static void init() {}
 }
+
+// .aisle("aaa", "aea", "aaa")
+// .aisle("aaa", "dca", "aaa")
+// .aisle("aaa", "aca", "aaa")
+// .aisle("aaa", "aba", "aaa")
+//
+// .where("a", Predicates.blocks("voyagercore:high_pressure_casing"))
+// .where("b", Predicates.blocks("gtceu:ulv_energy_output_hatch"))
+// .where("c", Predicates.blocks("voyagercore:titanite_pipe_casing"))
+// .where("d", Predicates.blocks("gtceu:large_assembler"))
+// .where("e", Predicates.blocks("gtceu:zpm_rotor_holder"))
