@@ -94,9 +94,13 @@ public class VoyagerBlocks {
     public static final BlockEntry<Block> CASING_WOODLAND = createCasingBlock(
             "woodland_casing", VoyagerCore.id("block/casing/woodland_casing"));
 
-    public static final BlockEntry<Block> SUPER_FLUID_HEATING = createCasingBlock(
+    public static final BlockEntry<Block> CASING_SUPER_FLUID_HEATING = createCasingBlock(
             "super_fluid_heating_casing", VoyagerCore.id("block/casing/super_fluid_heating_casing"));
 
+    public static final BlockEntry<Block> CASING_HIGH_PRESSURE = createCasingBlock(
+            "high_pressure_casing", VoyagerCore.id("block/casing/high_pressure_casing"));
+
+    public static final BlockEntry<Block> TITANITE_PIPE_CASING = fastCreatePipeCasingBlock("titanite");
     // super_fluid_heating_casing
 
     public static final BlockEntry<Block> ALUMINIUM_PIPE_CASING = fastCreatePipeCasingBlock("aluminium");

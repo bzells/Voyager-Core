@@ -3,15 +3,15 @@
   "loader": "gtceu:machine",
   "machine": "voyagercore:superheated_boiler",
   "texture_overrides": {
-    "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing"
+    "all": "voyagercore:block/casing/super_fluid_heating_casing"
   },
   "variants": {
     "is_formed=false,recipe_logic_status=idle": {
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
-          "overlay_front": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front"
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front"
         }
       }
     },
@@ -19,8 +19,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
-          "overlay_front": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front"
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front"
         }
       }
     },
@@ -28,9 +28,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
-          "overlay_front": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front_active_emissive"
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front_active"
         }
       }
     },
@@ -38,9 +37,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
-          "overlay_front": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front_active_emissive"
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front_active"
         }
       }
     },
@@ -48,8 +46,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
-          "overlay_front": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front"
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front"
         }
       }
     },
@@ -57,8 +55,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
-          "overlay_front": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front"
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front"
         }
       }
     },
@@ -66,9 +64,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
-          "overlay_front": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front_active_emissive"
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front_active"
         }
       }
     },
@@ -76,9 +73,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
-          "overlay_front": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/multiblock/fusion_reactor/fusion/overlay_front_active_emissive"
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front_active"
         }
       }
     }

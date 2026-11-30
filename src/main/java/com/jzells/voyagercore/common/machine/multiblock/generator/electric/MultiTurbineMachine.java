@@ -21,7 +21,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 
-import com.jzells.voyagercore.VoyagerCore;
 import com.mojang.logging.annotations.MethodsReturnNonnullByDefault;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
@@ -150,7 +149,7 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
         double holderEfficiency = 1.5 * rotorHolders.stream()
                 .map(h -> (double) h.getTotalEfficiency())
                 .reduce(0.0, Double::sum) / (100 * Math.max(turbineMachine.getRotorCount(), 1));
-        VoyagerCore.LOGGER.info("Duration modifier: {}", holderEfficiency);
+        // VoyagerCore.LOGGER.info("Duration modifier: {}", holderEfficiency);
 
         if (EUt.isEmpty() || turbineMaxVoltage <= EUt.voltage() || holderEfficiency <= 0) return ModifierFunction.NULL;
 

@@ -3,20 +3,15 @@
   "loader": "gtceu:machine",
   "machine": "voyagercore:celestial_post_box",
   "texture_overrides": {
-    "all": "gtceu:block/casings/solid/machine_casing_solid_steel"
+    "all": "voyagercore:block/casing/ostrum_casing"
   },
   "variants": {
     "is_formed=false,recipe_logic_status=idle": {
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/solid/machine_casing_solid_steel",
-          "overlay_back": "gtceu:block/machines/electrolyzer/overlay_back",
-          "overlay_back_emissive": "gtceu:block/machines/electrolyzer/overlay_back_emissive",
-          "overlay_front": "gtceu:block/machines/electrolyzer/overlay_front",
-          "overlay_front_emissive": "gtceu:block/machines/electrolyzer/overlay_front_emissive",
-          "overlay_side": "gtceu:block/machines/electrolyzer/overlay_side",
-          "overlay_side_emissive": "gtceu:block/machines/electrolyzer/overlay_side_emissive"
+          "all": "voyagercore:block/casing/ostrum_casing",
+          "overlay_front": "voyagercore:block/multiblock/celestial_postbox/overlay_front"
         }
       }
     },
@@ -24,13 +19,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/solid/machine_casing_solid_steel",
-          "overlay_back": "gtceu:block/machines/electrolyzer/overlay_back",
-          "overlay_back_emissive": "gtceu:block/machines/electrolyzer/overlay_back_emissive",
-          "overlay_front": "gtceu:block/machines/electrolyzer/overlay_front",
-          "overlay_front_emissive": "gtceu:block/machines/electrolyzer/overlay_front_emissive",
-          "overlay_side": "gtceu:block/machines/electrolyzer/overlay_side",
-          "overlay_side_emissive": "gtceu:block/machines/electrolyzer/overlay_side_emissive"
+          "all": "voyagercore:block/casing/ostrum_casing",
+          "overlay_front": "voyagercore:block/multiblock/celestial_postbox/overlay_front"
         }
       }
     },
@@ -38,13 +28,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/solid/machine_casing_solid_steel",
-          "overlay_back": "gtceu:block/machines/electrolyzer/overlay_back_active",
-          "overlay_back_emissive": "gtceu:block/machines/electrolyzer/overlay_back_active_emissive",
-          "overlay_front": "gtceu:block/machines/electrolyzer/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/machines/electrolyzer/overlay_front_active_emissive",
-          "overlay_side": "gtceu:block/machines/electrolyzer/overlay_side_active",
-          "overlay_side_emissive": "gtceu:block/machines/electrolyzer/overlay_side_active_emissive"
+          "all": "voyagercore:block/casing/ostrum_casing",
+          "overlay_front": "voyagercore:block/multiblock/celestial_postbox/overlay_front_active"
         }
       }
     },
@@ -52,13 +37,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/solid/machine_casing_solid_steel",
-          "overlay_back": "gtceu:block/machines/electrolyzer/overlay_back_active",
-          "overlay_back_emissive": "gtceu:block/machines/electrolyzer/overlay_back_active_emissive",
-          "overlay_front": "gtceu:block/machines/electrolyzer/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/machines/electrolyzer/overlay_front_active_emissive",
-          "overlay_side": "gtceu:block/machines/electrolyzer/overlay_side_active",
-          "overlay_side_emissive": "gtceu:block/machines/electrolyzer/overlay_side_active_emissive"
+          "all": "voyagercore:block/casing/ostrum_casing",
+          "overlay_front": "voyagercore:block/multiblock/celestial_postbox/overlay_front_active"
         }
       }
     },
@@ -66,13 +46,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/solid/machine_casing_solid_steel",
-          "overlay_back": "gtceu:block/machines/electrolyzer/overlay_back",
-          "overlay_back_emissive": "gtceu:block/machines/electrolyzer/overlay_back_emissive",
-          "overlay_front": "gtceu:block/machines/electrolyzer/overlay_front",
-          "overlay_front_emissive": "gtceu:block/machines/electrolyzer/overlay_front_emissive",
-          "overlay_side": "gtceu:block/machines/electrolyzer/overlay_side",
-          "overlay_side_emissive": "gtceu:block/machines/electrolyzer/overlay_side_emissive"
+          "all": "voyagercore:block/casing/ostrum_casing",
+          "overlay_front": "voyagercore:block/multiblock/celestial_postbox/overlay_front"
         }
       }
     },
@@ -80,13 +55,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/solid/machine_casing_solid_steel",
-          "overlay_back": "gtceu:block/machines/electrolyzer/overlay_back",
-          "overlay_back_emissive": "gtceu:block/machines/electrolyzer/overlay_back_emissive",
-          "overlay_front": "gtceu:block/machines/electrolyzer/overlay_front",
-          "overlay_front_emissive": "gtceu:block/machines/electrolyzer/overlay_front_emissive",
-          "overlay_side": "gtceu:block/machines/electrolyzer/overlay_side",
-          "overlay_side_emissive": "gtceu:block/machines/electrolyzer/overlay_side_emissive"
+          "all": "voyagercore:block/casing/ostrum_casing",
+          "overlay_front": "voyagercore:block/multiblock/celestial_postbox/overlay_front"
         }
       }
     },
@@ -94,13 +64,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/solid/machine_casing_solid_steel",
-          "overlay_back": "gtceu:block/machines/electrolyzer/overlay_back_active",
-          "overlay_back_emissive": "gtceu:block/machines/electrolyzer/overlay_back_active_emissive",
-          "overlay_front": "gtceu:block/machines/electrolyzer/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/machines/electrolyzer/overlay_front_active_emissive",
-          "overlay_side": "gtceu:block/machines/electrolyzer/overlay_side_active",
-          "overlay_side_emissive": "gtceu:block/machines/electrolyzer/overlay_side_active_emissive"
+          "all": "voyagercore:block/casing/ostrum_casing",
+          "overlay_front": "voyagercore:block/multiblock/celestial_postbox/overlay_front_active"
         }
       }
     },
@@ -108,13 +73,8 @@
       "model": {
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
-          "all": "gtceu:block/casings/solid/machine_casing_solid_steel",
-          "overlay_back": "gtceu:block/machines/electrolyzer/overlay_back_active",
-          "overlay_back_emissive": "gtceu:block/machines/electrolyzer/overlay_back_active_emissive",
-          "overlay_front": "gtceu:block/machines/electrolyzer/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/machines/electrolyzer/overlay_front_active_emissive",
-          "overlay_side": "gtceu:block/machines/electrolyzer/overlay_side_active",
-          "overlay_side_emissive": "gtceu:block/machines/electrolyzer/overlay_side_active_emissive"
+          "all": "voyagercore:block/casing/ostrum_casing",
+          "overlay_front": "voyagercore:block/multiblock/celestial_postbox/overlay_front_active"
         }
       }
     }
