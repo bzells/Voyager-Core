@@ -3,7 +3,6 @@ package com.jzells.voyagercore.common.data;
 import com.gregtechceu.gtceu.common.data.models.GTModels;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
-import com.jzells.voyagercore.util.VoyagerConstants;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -21,11 +20,10 @@ import net.minecraftforge.client.model.generators.loaders.ObjModelBuilder;
 
 import com.jzells.voyagercore.VoyagerCore;
 import com.jzells.voyagercore.common.block.ReflectorBlock;
+import com.jzells.voyagercore.util.VoyagerConstants;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
-import net.minecraftforge.common.util.TransformationHelper;
-import org.joml.Quaternionf;
 
 import java.util.function.Supplier;
 
@@ -118,10 +116,10 @@ public class VoyagerBlocks {
                 });
             })
             .item(BlockItem::new)
-            .model((ctx,prov) -> {
+            .model((ctx, prov) -> {
                 prov.blockItem(ctx.lazy()).transforms()
                         .transform(ItemDisplayContext.GUI)
-                        .rotation(VoyagerConstants.ISO_PROJECTION_DEG,45,0).translation(0,2,0).scale(0.6f).end();
+                        .rotation(VoyagerConstants.ISO_PROJECTION_DEG, 45, 0).translation(0, 2, 0).scale(0.6f).end();
             })
             .build()
             .register();

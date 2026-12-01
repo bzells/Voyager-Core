@@ -29,7 +29,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import com.jzells.voyagercore.VoyagerCore;
 import com.jzells.voyagercore.common.block.ReflectorBlock;
 import com.jzells.voyagercore.util.DimensionList;
 import com.mojang.logging.annotations.MethodsReturnNonnullByDefault;
@@ -241,7 +240,7 @@ public class ThermalSolarMachine extends WorkableMultiblockMachine implements IF
         int maxParallels = Math
                 .max((solarMachine.getReflectorCount() * parallelMultiplier / (minReflectors * minReflectors)), 1);
         int parallels = ParallelLogic.getParallelAmount(solarMachine, recipe, maxParallels);
-        VoyagerCore.LOGGER.info("maxParallels: {}, Actual parallels: {}", maxParallels, String.valueOf(parallels));
+        // VoyagerCore.LOGGER.info("maxParallels: {}, Actual parallels: {}", maxParallels, String.valueOf(parallels));
 
         return ModifierFunction.builder()
                 .inputModifier(ContentModifier.multiplier(parallels))

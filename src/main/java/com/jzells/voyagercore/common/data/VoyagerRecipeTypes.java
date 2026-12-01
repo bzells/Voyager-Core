@@ -204,6 +204,12 @@ public class VoyagerRecipeTypes {
             })
             .setSound(GTSoundEntries.BOILER);
 
+    public static final GTRecipeType HEAT_EXCHANGER = GTRecipeTypes
+            .register("heat_exchanger", GTRecipeTypes.MULTIBLOCK)
+            .setMaxIOSize(0, 0, 2, 2)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.BOILER);
+
     public static void init() {}
 
     public static GTRecipeType voyagerRecipeType(String id, String type, IO io, int maxInputs, int maxOutputs,

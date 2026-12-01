@@ -7,7 +7,6 @@ import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 
 import com.jzells.voyagercore.VoyagerCore;
 import com.jzells.voyagercore.common.data.VoyagerRecipeTypes;
@@ -23,7 +22,8 @@ public class UnpoweredMultiMachines {
     public static final MultiblockMachineDefinition HEAT_EXCHANGER = VOYAGERCORE_REGISTRATE
             .multiblock("heat_exchanger", HeatExchangerMultiMachine::new)
             .rotationState(RotationState.ALL)
-            .recipeType(GTRecipeTypes.DUMMY_RECIPES)
+            .recipeType(VoyagerRecipeTypes.HEAT_EXCHANGER)
+            .recipeModifier(HeatExchangerMultiMachine::recipeModifier, true)
             .appearanceBlock(CASING_INDUSTRIAL_SOLID)
             .pattern(
                     def -> FactoryBlockPattern
@@ -42,6 +42,7 @@ public class UnpoweredMultiMachines {
                                             .abilities(PartAbility.EXPORT_FLUIDS_1X)
                                             .setExactLimit(2)))
                             .build())
+            .partSorter(HeatExchangerMultiMachine::partSort)
             .workableCasingModel(VoyagerCore.id("block/casing/solid_industrial_casing"),
                     VoyagerCore.id("block/multiblock/heat_exchanger"))
             .register();
