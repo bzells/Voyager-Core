@@ -16,7 +16,7 @@ import com.lowdragmc.lowdraglib.utils.LocalizationUtils;
 import net.minecraft.client.resources.language.I18n;
 
 import com.jzells.voyagercore.common.data.recipe.helper.HelperAssemblerRecipeLogic;
-import com.jzells.voyagercore.common.machine.multiblock.electric.ElectricMultiMachines;
+import com.jzells.voyagercore.common.machine.multiblock.ElectricMultiMachines;
 import com.jzells.voyagercore.util.VoyagerVoltageTierUtils;
 
 public class VoyagerRecipeTypes {

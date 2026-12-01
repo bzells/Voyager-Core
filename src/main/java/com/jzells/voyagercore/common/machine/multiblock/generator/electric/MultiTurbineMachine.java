@@ -60,7 +60,6 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
         this.EFFICIENCY_BOOST = efficiency;
     }
 
-
     private ArrayList<IRotorHolderMachine> getRotorHolders() {
         var rotorHolders = new ArrayList<IRotorHolderMachine>();
         for (IMultiPart part : getParts()) {
