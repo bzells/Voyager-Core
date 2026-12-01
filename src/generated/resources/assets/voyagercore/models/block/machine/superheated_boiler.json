@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "gtceu:machine",
+  "machine": "voyagercore:superheated_boiler",
+  "texture_overrides": {
+    "all": "voyagercore:block/casing/super_fluid_heating_casing"
+  },
+  "variants": {
+    "is_formed=false,recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front_active"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front_active"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front_active"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "voyagercore:block/casing/super_fluid_heating_casing",
+          "overlay_front": "voyagercore:block/multiblock/steam_fusion/overlay_front_active"
+        }
+      }
+    }
+  }
+}

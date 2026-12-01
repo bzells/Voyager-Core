@@ -39,8 +39,6 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
     private final double EFFICIENCY_BOOST;
     @Getter
     private final int tier;
-    @Getter
-    private List<IRotorHolderMachine> rotorHolders = new ArrayList<>();
 
     // protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
     // MultiTurbineMachine.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
@@ -62,42 +60,24 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
         this.EFFICIENCY_BOOST = efficiency;
     }
 
-    @Override
-    public void onStructureFormed() {
-        super.onStructureFormed();
-        setRotorHolders();
-    }
 
-    @Override
-    public void onStructureInvalid() {
-        super.onStructureInvalid();
-        this.rotorHolders.clear();
-    }
-
-    @Override
-    public void onPartUnload() {
-        super.onPartUnload();
-        this.rotorHolders.clear();
-    }
-
-    private void setRotorHolders() {
-        // rotorHolders = new ArrayList<IRotorHolderMachine>();
-        rotorHolders.clear();
+    private ArrayList<IRotorHolderMachine> getRotorHolders() {
+        var rotorHolders = new ArrayList<IRotorHolderMachine>();
         for (IMultiPart part : getParts()) {
             if (part instanceof IRotorHolderMachine rotorHolder) {
                 rotorHolders.add(rotorHolder);
             }
         }
-        // rotorHolders = list;
+        return rotorHolders;
     }
 
     private int getEUBoost() {
-        return rotorHolders.stream().mapToInt(IRotorHolderMachine::getTotalPower).sum();
+        return getRotorHolders().stream().mapToInt(IRotorHolderMachine::getTotalPower).sum();
     }
 
     @Override
     public long getOverclockVoltage() {
-        // var rotorHolders = getRotorHolders();
+        var rotorHolders = getRotorHolders();
         double total;
         if (rotorHolders.isEmpty()) return 0;
         total = getEUBoost() / (100.0);// * getRotorCount());
@@ -113,7 +93,7 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
     }
 
     protected double productionBoost() {
-        // var rotorHolders = getRotorHolders();
+        var rotorHolders = getRotorHolders();
         if (rotorHolders.isEmpty()) return 0;
         return rotorHolders.stream()
                 .filter(IRotorHolderMachine::hasRotor)
@@ -123,7 +103,7 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
     }
 
     public int getRotorCount() {
-        // var rotorHolders = getRotorHolders();
+        var rotorHolders = getRotorHolders();
         int count = 0;
         if (rotorHolders.isEmpty()) return 0;
         for (IRotorHolderMachine holder : rotorHolders) {
@@ -142,7 +122,7 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
      */
     @Override
     public int getRotorSpeed() {
-        // var rotorHolders = getRotorHolders();
+        var rotorHolders = getRotorHolders();
         int count = 0;
         if (rotorHolders.isEmpty()) return 0;
         for (IRotorHolderMachine holder : rotorHolders) {
@@ -158,12 +138,13 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
 
     /**
      * Due to limitation/design choices in {@link IRotorHolderMachine}
-     * 
+     *
      * @return Percentage duration boost of recipe
      */
     @Override
     public int getTotalEfficiency() {
         int eff = 0;
+        var rotorHolders = getRotorHolders();
         for (IRotorHolderMachine rholder : rotorHolders) {
             int reff = rholder.getTotalEfficiency();
             if (reff == -1) return -1;
@@ -233,8 +214,9 @@ public class MultiTurbineMachine extends WorkableElectricMultiblockMachine imple
     public void addDisplayText(List<Component> textList) {
         super.addDisplayText(textList);
         if (isFormed()) {
-            // var rotorHolders = this.getRotorHolders();
-            if (rotorHolders == null || rotorHolders.isEmpty()) return;
+            var rotorHolders = getRotorHolders();
+            if (rotorHolders.isEmpty()) return;
+
             List<IRotorHolderMachine> filtered = rotorHolders.stream()
                     .filter(r -> r.getTotalEfficiency() > 0)
                     .toList();

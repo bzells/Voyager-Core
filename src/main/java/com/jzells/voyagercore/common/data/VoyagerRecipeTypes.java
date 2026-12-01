@@ -6,9 +6,12 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.sound.SoundEntry;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 
+import com.jzells.voyagercore.common.machine.multiblock.VoyagerMultiRegistry;
+import com.jzells.voyagercore.common.machine.multiblock.electric.ElectricMultiMachines;
 import com.lowdragmc.lowdraglib.gui.texture.ProgressTexture;
 import com.lowdragmc.lowdraglib.gui.texture.ResourceTexture;
 import com.lowdragmc.lowdraglib.utils.LocalizationUtils;
@@ -32,6 +35,24 @@ public class VoyagerRecipeTypes {
             GTRecipeTypes.MULTIBLOCK, IO.OUT, 1, 27, 0, 0,
             GuiTextures.PROGRESS_BAR_BATH, ProgressTexture.FillDirection.LEFT_TO_RIGHT, GuiTextures.BOXED_OVERLAY,
             GTSoundEntries.BATH);
+
+    public static final GTRecipeType SUPER_FLUID_HEATING = voyagerRecipeTypeTemperature("super_fluid_heating",
+            GTRecipeTypes.MULTIBLOCK, IO.OUT, 1, 1, 1, 1,
+            GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressTexture.FillDirection.LEFT_TO_RIGHT,
+            GuiTextures.BOXED_OVERLAY,
+            GTSoundEntries.JET_ENGINE);
+
+    public static final GTRecipeType SUPER_FLUID_HEATING_DUMMY = voyagerDummyRecipeTypeTemperature("super_fluid_heating_fluid",
+            GTRecipeTypes.MULTIBLOCK, IO.OUT, 0, 0, 1, 1,
+            GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressTexture.FillDirection.LEFT_TO_RIGHT,
+            GuiTextures.TURBINE_OVERLAY,
+            GTSoundEntries.FURNACE);
+
+    public static final GTRecipeType SUPER_CRITICAL_STEAM_TURBINE = voyagerRecipeType("supercritical_steam_turbine",
+            GTRecipeTypes.MULTIBLOCK, IO.OUT, 0, 0, 2, 2,
+            GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressTexture.FillDirection.LEFT_TO_RIGHT,
+            GuiTextures.BOXED_OVERLAY,
+            GTSoundEntries.JET_ENGINE);
 
     public static final GTRecipeType HOMESTEAD_GARDEN = voyagerRecipeType("homestead_garden",
             GTRecipeTypes.MULTIBLOCK, IO.OUT, 1, 3, 1, 0,
@@ -237,6 +258,47 @@ public class VoyagerRecipeTypes {
                             "Helper Specialization: §6" +
                                     VoyagerVoltageTierUtils.helperSpecializationFromData(specialized);
                 })
+                .setSound(sound);
+    }
+
+    public static GTRecipeType voyagerRecipeTypeTemperature(String id, String type, IO io, int maxInputs, int maxOutputs,
+                                                 int fluidInputs, int fluidOutputs, ResourceTexture pBar,
+                                                 ProgressTexture.FillDirection fillDir,
+                                                 ResourceTexture guiOutputOverlay, SoundEntry sound) {
+        return GTRecipeTypes
+                .register(id, type)
+                .setEUIO(io)
+                .setMaxIOSize(maxInputs, maxOutputs, fluidInputs, fluidOutputs)
+                .setProgressBar(pBar, fillDir)
+                .setSlotOverlay(true, false, guiOutputOverlay)
+                .setMaxTooltips(5)
+                .addDataInfo(tag -> {
+                    if (tag.contains("temperature")) {
+                        return "Temperature Required: \n" + tag.getInt("temperature");
+                    }
+                    return "";
+                })
+                .setSound(sound);
+    }
+
+    public static GTRecipeType voyagerDummyRecipeTypeTemperature(String id, String type, IO io, int maxInputs, int maxOutputs,
+                                                            int fluidInputs, int fluidOutputs, ResourceTexture pBar,
+                                                            ProgressTexture.FillDirection fillDir,
+                                                            ResourceTexture guiOutputOverlay, SoundEntry sound) {
+        return GTRecipeTypes
+                .register(id, type)
+                .setEUIO(io)
+                .setMaxIOSize(maxInputs, maxOutputs, fluidInputs, fluidOutputs)
+                .setProgressBar(pBar, fillDir)
+                .setSlotOverlay(true, true, guiOutputOverlay)
+                .setMaxTooltips(3)
+                .addDataInfo(tag -> {
+                    if (tag.contains("temperature")) {
+                        return "Temperature Maximum: \n" + tag.getInt("temperature");
+                    }
+                    return "";
+                })
+                .setIconSupplier(() -> ElectricMultiMachines.SUPERHEATED_BOILER.asStack())
                 .setSound(sound);
     }
 

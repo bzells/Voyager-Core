@@ -14,6 +14,7 @@ import com.jzells.voyagercore.common.data.VoyagerMaterials;
 import com.jzells.voyagercore.common.data.VoyagerRecipeTypes;
 import com.jzells.voyagercore.common.machine.multiblock.generator.calorieconverters.AdvancedHelperCalorieConverterType;
 import com.jzells.voyagercore.common.machine.multiblock.generator.electric.MultiTurbineMachine;
+import com.jzells.voyagercore.common.machine.multiblock.generator.electric.SuperCriticalSteamTurbineMachine;
 import com.jzells.voyagercore.common.machine.multiblock.part.VoyagerPartAbilities;
 import com.jzells.voyagercore.util.VoyagerVoltageTierUtils;
 
@@ -128,7 +129,30 @@ public class GeneratorMultis {
                     VoyagerCore.id("block/multiblock/hyper_helper_calorie_converter"))
             .register();
 
+    public static final MultiblockMachineDefinition SUPERCRITICAL_STEAM_TURBINE = VOYAGERCORE_REGISTRATE
+            .multiblock("supercritical_steam_turbine", SuperCriticalSteamTurbineMachine::new)
+            .rotationState(RotationState.ALL)
+            .recipeTypes(VoyagerRecipeTypes.SUPER_CRITICAL_STEAM_TURBINE)
+            .appearanceBlock(CASING_HIGH_PRESSURE)
+            .recipeModifiers(SuperCriticalSteamTurbineMachine::recipeModifier)
+            .pattern(def -> FactoryBlockPattern.start()
+                    .aisle("aaaa", "affa", "aaaa")
+                    .aisle("aaaa", "bcce", "aaaa")
+                    .aisle("aaaa", "afda", "aaaa")
 
+                    .where("a", Predicates.blocks(CASING_HIGH_PRESSURE.get()))
+                    .where("b", Predicates.abilities(PartAbility.OUTPUT_ENERGY))
+                    .where("c", Predicates.blocks(TITANITE_PIPE_CASING.get()))
+                    .where("d", Predicates.controller(Predicates.blocks(def.get())))
+                    .where("e", Predicates.abilities(PartAbility.ROTOR_HOLDER))
+                    .where("f", Predicates.blocks(TITANITE_PIPE_CASING.get())
+                            .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS).setExactLimit(1))
+                            .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS).setExactLimit(1))
+                            .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
+                    .build())
+            .workableCasingModel(VoyagerCore.id("block/casing/high_pressure_casing"),
+                    VoyagerCore.id("block/multiblock/supercritical_steam_turbine"))
+            .register();
 
 
 

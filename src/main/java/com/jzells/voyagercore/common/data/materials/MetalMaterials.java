@@ -84,11 +84,6 @@ public class MetalMaterials {
                 new ToolProperty(12f, 12f, 1200, 4, new GTToolType[] { GTToolType.WRENCH }));
     }
 
-    // public static Material Pearlic_Steel;
-    // public static Material Giotallic_Alloy;
-    // public static Material Metallic_Honey;
-    // public static Material Charged_Metallic_Honey;
-
     private static Material abs_mat_sec(String id, MaterialIconSet iconSet, int c1, int c2) {
         new Material.Builder(GTCEu.id("molten_" + id))
                 .fluid()
