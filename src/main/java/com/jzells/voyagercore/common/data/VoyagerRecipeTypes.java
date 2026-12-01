@@ -6,12 +6,9 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.sound.SoundEntry;
-import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 
-import com.jzells.voyagercore.common.machine.multiblock.VoyagerMultiRegistry;
-import com.jzells.voyagercore.common.machine.multiblock.electric.ElectricMultiMachines;
 import com.lowdragmc.lowdraglib.gui.texture.ProgressTexture;
 import com.lowdragmc.lowdraglib.gui.texture.ResourceTexture;
 import com.lowdragmc.lowdraglib.utils.LocalizationUtils;
@@ -19,6 +16,7 @@ import com.lowdragmc.lowdraglib.utils.LocalizationUtils;
 import net.minecraft.client.resources.language.I18n;
 
 import com.jzells.voyagercore.common.data.recipe.helper.HelperAssemblerRecipeLogic;
+import com.jzells.voyagercore.common.machine.multiblock.electric.ElectricMultiMachines;
 import com.jzells.voyagercore.util.VoyagerVoltageTierUtils;
 
 public class VoyagerRecipeTypes {
@@ -42,7 +40,8 @@ public class VoyagerRecipeTypes {
             GuiTextures.BOXED_OVERLAY,
             GTSoundEntries.JET_ENGINE);
 
-    public static final GTRecipeType SUPER_FLUID_HEATING_DUMMY = voyagerDummyRecipeTypeTemperature("super_fluid_heating_fluid",
+    public static final GTRecipeType SUPER_FLUID_HEATING_DUMMY = voyagerDummyRecipeTypeTemperature(
+            "super_fluid_heating_fluid",
             GTRecipeTypes.MULTIBLOCK, IO.OUT, 0, 0, 1, 1,
             GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressTexture.FillDirection.LEFT_TO_RIGHT,
             GuiTextures.TURBINE_OVERLAY,
@@ -243,10 +242,11 @@ public class VoyagerRecipeTypes {
                 .setSound(sound);
     }
 
-    public static GTRecipeType voyagerRecipeTypeTemperature(String id, String type, IO io, int maxInputs, int maxOutputs,
-                                                 int fluidInputs, int fluidOutputs, ResourceTexture pBar,
-                                                 ProgressTexture.FillDirection fillDir,
-                                                 ResourceTexture guiOutputOverlay, SoundEntry sound) {
+    public static GTRecipeType voyagerRecipeTypeTemperature(String id, String type, IO io, int maxInputs,
+                                                            int maxOutputs,
+                                                            int fluidInputs, int fluidOutputs, ResourceTexture pBar,
+                                                            ProgressTexture.FillDirection fillDir,
+                                                            ResourceTexture guiOutputOverlay, SoundEntry sound) {
         return GTRecipeTypes
                 .register(id, type)
                 .setEUIO(io)
@@ -263,10 +263,12 @@ public class VoyagerRecipeTypes {
                 .setSound(sound);
     }
 
-    public static GTRecipeType voyagerDummyRecipeTypeTemperature(String id, String type, IO io, int maxInputs, int maxOutputs,
-                                                            int fluidInputs, int fluidOutputs, ResourceTexture pBar,
-                                                            ProgressTexture.FillDirection fillDir,
-                                                            ResourceTexture guiOutputOverlay, SoundEntry sound) {
+    public static GTRecipeType voyagerDummyRecipeTypeTemperature(String id, String type, IO io, int maxInputs,
+                                                                 int maxOutputs,
+                                                                 int fluidInputs, int fluidOutputs,
+                                                                 ResourceTexture pBar,
+                                                                 ProgressTexture.FillDirection fillDir,
+                                                                 ResourceTexture guiOutputOverlay, SoundEntry sound) {
         return GTRecipeTypes
                 .register(id, type)
                 .setEUIO(io)

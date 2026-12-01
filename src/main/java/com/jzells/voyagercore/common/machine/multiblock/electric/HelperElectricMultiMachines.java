@@ -11,11 +11,9 @@ import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.common.data.*;
 
-import com.jzells.voyagercore.common.data.VoyagerMaterials;
-import net.minecraft.world.level.block.Blocks;
-
 import com.jzells.voyagercore.VoyagerCore;
 import com.jzells.voyagercore.common.data.VoyagerCoreRecipeModifiers;
+import com.jzells.voyagercore.common.data.VoyagerMaterials;
 import com.jzells.voyagercore.common.data.VoyagerRecipeTypes;
 import com.jzells.voyagercore.common.machine.multiblock.part.VoyagerPartAbilities;
 import com.jzells.voyagercore.util.VoyagerVoltageTierUtils;
@@ -128,13 +126,19 @@ public class HelperElectricMultiMachines {
             .recipeModifiers(GTRecipeModifiers.OC_NON_PERFECT, VoyagerCoreRecipeModifiers.HELPER_COMPATABILITY,
                     VoyagerCoreRecipeModifiers.PARAMOUNT_HELPER_REQUIRE)
             .pattern(def -> FactoryBlockPattern.start()
-                    .aisle("abbba", "babab", "bcccb", "bcgcb", "bcccb", "bbabb", "bbbbb", "bbbbb", "bbbbb", "bbbbb", "bbbbb", "bbbbb", "bbbbb", "bbbbb")
-                    .aisle("bbbbb", "accca", "cbbbc", "cbdbc", "cbbbc", "bcccb", "bbabb", "bbabb", "bbbbb", "bbbbb", "bbbbb", "beeeb", "beeeb", "beeeb")
-                    .aisle("bbbbb", "bcccb", "cbdbc", "cdddc", "cbdbc", "accca", "baaab", "baaab", "bbabb", "bbabb", "bbabb", "beeeb", "befeb", "beeeb")
-                    .aisle("bbbbb", "accca", "cbbbc", "cbdbc", "cbbbc", "bcccb", "bbabb", "bbabb", "bbbbb", "bbbbb", "bbbbb", "beeeb", "beeeb", "beeeb")
-                    .aisle("abbba", "babab", "bcccb", "bcccb", "bcccb", "bbabb", "bbbbb", "bbbbb", "bbbbb", "bbbbb", "bbbbb", "bbbbb", "bbbbb", "bbbbb")
+                    .aisle("abbba", "babab", "bcccb", "bcgcb", "bcccb", "bbabb", "bbbbb", "bbbbb", "bbbbb", "bbbbb",
+                            "bbbbb", "bbbbb", "bbbbb", "bbbbb")
+                    .aisle("bbbbb", "accca", "cbbbc", "cbdbc", "cbbbc", "bcccb", "bbabb", "bbabb", "bbbbb", "bbbbb",
+                            "bbbbb", "beeeb", "beeeb", "beeeb")
+                    .aisle("bbbbb", "bcccb", "cbdbc", "cdddc", "cbdbc", "accca", "baaab", "baaab", "bbabb", "bbabb",
+                            "bbabb", "beeeb", "befeb", "beeeb")
+                    .aisle("bbbbb", "accca", "cbbbc", "cbdbc", "cbbbc", "bcccb", "bbabb", "bbabb", "bbbbb", "bbbbb",
+                            "bbbbb", "beeeb", "beeeb", "beeeb")
+                    .aisle("abbba", "babab", "bcccb", "bcccb", "bcccb", "bbabb", "bbbbb", "bbbbb", "bbbbb", "bbbbb",
+                            "bbbbb", "bbbbb", "bbbbb", "bbbbb")
 
-                    .where("a", Predicates.blocks(VoyagerVoltageTierUtils.getFrameBlock(GTMaterials.TungstenCarbide).get()))
+                    .where("a",
+                            Predicates.blocks(VoyagerVoltageTierUtils.getFrameBlock(GTMaterials.TungstenCarbide).get()))
                     .where("b", Predicates.any())
                     .where("c", Predicates.blocks(CASING_OSTRUM.get())
                             .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))

@@ -3,11 +3,9 @@ package com.jzells.voyagercore.common.data.recipe.recipes;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
-import com.gregtechceu.gtceu.utils.GTUtil;
-import com.jzells.voyagercore.common.data.VoyagerMaterials;
-import com.jzells.voyagercore.common.machine.multiblock.electric.ElectricMultiMachines;
 import net.minecraft.data.recipes.FinishedRecipe;
 
+import com.jzells.voyagercore.common.data.VoyagerMaterials;
 import com.jzells.voyagercore.common.data.VoyagerRecipeTypes;
 
 import java.util.function.Consumer;
@@ -97,6 +95,5 @@ public class ChemicalPlantRecipes {
                 .addData("temperature", 8000)
                 .duration(20)
                 .save(provider);
-
     }
 }

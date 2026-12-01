@@ -16,7 +16,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 
 import com.jzells.voyagercore.common.data.VoyagerMaterials;
-import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -68,8 +67,6 @@ public class SteamFusionMachine extends WorkableElectricMultiblockMachine {
         int lowerBound = (int) (0.97f * target);
         int upperBound = (int) (1.03f * target);
 
-
-
         return (temp > lowerBound) && (temp < upperBound);
     }
 
@@ -84,13 +81,11 @@ public class SteamFusionMachine extends WorkableElectricMultiblockMachine {
             consumeFluid(getHeatingSaltRecipe());
             outputFluid(matchHeatingFluidToOutput(getHeatingSaltRecipe()));
             temperature = Math.min(650, temperature + (int) (rate * Math.exp(-temperature / 650.0)));
-        }
-        else if (RecipeHelper.matchRecipe(this, getPyrotheumSaltRecipe()).isSuccess()) {
+        } else if (RecipeHelper.matchRecipe(this, getPyrotheumSaltRecipe()).isSuccess()) {
             consumeFluid(getPyrotheumSaltRecipe());
             outputFluid(matchHeatingFluidToOutput(getPyrotheumSaltRecipe()));
             temperature = Math.min(2000, temperature + (int) (rate * Math.exp(-temperature / 2000.0)));
-        }
-        else if (RecipeHelper.matchRecipe(this, getMaxSaltRecipe()).isSuccess()) {
+        } else if (RecipeHelper.matchRecipe(this, getMaxSaltRecipe()).isSuccess()) {
             consumeFluid(getMaxSaltRecipe());
             outputFluid(matchHeatingFluidToOutput(getMaxSaltRecipe()));
             temperature = Math.min(8000, temperature + (int) (rate * Math.exp(-temperature / 8000.0)));
@@ -99,13 +94,14 @@ public class SteamFusionMachine extends WorkableElectricMultiblockMachine {
     }
 
     @Nullable
-    private GTRecipe matchHeatingFluidToOutput(GTRecipe heating_fluid_recipe)
-    {
-        if(heating_fluid_recipe.equals(getHeatingSaltRecipe())) return GTRecipeBuilder.ofRaw().outputFluids(VoyagerMaterials.Liquid_Heating_Salt.getFluid(20)).buildRawRecipe();
-        if(heating_fluid_recipe.equals(getPyrotheumSaltRecipe())) return GTRecipeBuilder.ofRaw().outputFluids(VoyagerMaterials.Pyrotheum_Salt.getFluid(15)).buildRawRecipe();
-        if(heating_fluid_recipe.equals(getMaxSaltRecipe())) return GTRecipeBuilder.ofRaw().outputFluids(VoyagerMaterials.Liquid_Max_Heating_Salt.getFluid(18)).buildRawRecipe();
-        else
-        {
+    private GTRecipe matchHeatingFluidToOutput(GTRecipe heating_fluid_recipe) {
+        if (heating_fluid_recipe.equals(getHeatingSaltRecipe())) return GTRecipeBuilder.ofRaw()
+                .outputFluids(VoyagerMaterials.Liquid_Heating_Salt.getFluid(20)).buildRawRecipe();
+        if (heating_fluid_recipe.equals(getPyrotheumSaltRecipe()))
+            return GTRecipeBuilder.ofRaw().outputFluids(VoyagerMaterials.Pyrotheum_Salt.getFluid(15)).buildRawRecipe();
+        if (heating_fluid_recipe.equals(getMaxSaltRecipe())) return GTRecipeBuilder.ofRaw()
+                .outputFluids(VoyagerMaterials.Liquid_Max_Heating_Salt.getFluid(18)).buildRawRecipe();
+        else {
             return null;
         }
     }
@@ -113,8 +109,8 @@ public class SteamFusionMachine extends WorkableElectricMultiblockMachine {
     private void consumeFluid(GTRecipe recipe) {
         RecipeHelper.handleRecipeIO(this, recipe, IO.IN, this.recipeLogic.getChanceCaches());
     }
-    private void outputFluid(GTRecipe recipe)
-    {
+
+    private void outputFluid(GTRecipe recipe) {
         RecipeHelper.handleRecipeIO(this, recipe, IO.OUT, this.recipeLogic.getChanceCaches());
     }
 
